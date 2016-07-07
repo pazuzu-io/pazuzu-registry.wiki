@@ -1,7 +1,5 @@
 Starting issue [#32](/zalando/pazuzu-registry/issues/32)
 
-Starting issue [#32](/zalando/pazuzu-registry/issues/32)
-
 Overview
 ========
 1. We want to add external files to Docker images with ADD or COPY instructions.
