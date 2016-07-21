@@ -18,7 +18,7 @@ Since images are built on client machine source files should be made available l
 
 The file linking works by parsing Dockerfile fragment and extracting any source files that might be needed for build. When feture is updated list of linked files become available in REST API so CLI can obtain them.
 
-Currently files are stored on filesystem (storage directory can be mounted to AWS S3, for example), however I think that just storing them as BLOBS in PostgreSQL is sufficient (no very large files, files number will unlikely be more than thousands), simplifies deployment (no need for separate backups, Docker volumes for pazuzu-registry container) and improves data integrity (files change in transaction, single backup).
+_Suggested change_: Currently files are stored on file system (storage directory can be mounted to AWS S3, for example), however I think that just storing them as BLOBS in PostgreSQL is sufficient (no very large files, files number will unlikely be more than thousands), simplifies deployment (no need for separate backups, Docker volumes for pazuzu-registry container) and improves data integrity (files change in transaction, single backup).
 
 Missing parts
 -------------
@@ -30,3 +30,4 @@ These changes are required to complementary projects CLI and UI:
     * Filename autocompletion or other help with finding existing files and ensuging the name is correct.
     * Highlighting of properly linked files in feature snippets (and maybe in test commands). As an initial simpler solution we might show list of linked files separately next to Dockerfile fragment.
     * Help ensuring file names are correct (highlight errors in Dockerfile or showing meaningful error description).
+* Server side: To support file editing we need registry's support to parse Docker file for files and return "file present/file missing" annotations. Such call can be made as-you-type to change highlighting and maybe provide controls to add actually missing files.
