@@ -38,5 +38,7 @@ Every table among _feature_, _file_ and _tag_ corresponds to a class with the sa
 The other three tables store relations between mentioned entities.
 So far _feature-feature_, _feature-file_ and _feature-tag_ are all **many-to-many** relations.
 In [this pull request](https://github.com/zalando/pazuzu-registry/pull/107) an attempt was made to change _feature-file_ relation to **one-to-many**.
-### How to access
+### Access from the application
+For each of three entity tables there is a corresponding _registry_ class in the application. To be precise: _FeatureRepository_, _FileRepository_ and _TagRepository_. These three classes use [Spring Data Repository](http://docs.spring.io/spring-data/data-commons/docs/1.6.1.RELEASE/reference/html/repositories.html) magic to provide access to the corresponding tables.
+### How to access manually
 If you want to access the DB locally to get more insights into it, you can fire up both DB and app locally with _docker-compose up -d_ command. It will start up two containers, one with Postgres DB, and one with the application. Then you can connect to DB directly via _psql_ like this: _psql -h localhost -p 32769 -U postgres_
