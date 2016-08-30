@@ -1,4 +1,4 @@
-There are the following tables in the DB:
+There are the following tables in DB:
 
 ```
 feature
@@ -8,6 +8,15 @@ feature
     test_instruction varchar optional
     description varchar optional
     approved boolean
+
+file
+    id integer
+    name varchar
+    content_path varchar
+
+tag
+    id integer
+    tag_name varchar
 
 feature_dependency
     feature_id integer REFERENCES feature (id)
@@ -22,13 +31,4 @@ feature_tags
     id integer
     feature_id integer optional REFERENCES feature (id)
     tags_id integer optional REFERENCES tag (id)
-
-file
-    id integer
-    name varchar
-    content_path varchar
-
-tag
-    id integer
-    tag_name varchar
 ```
