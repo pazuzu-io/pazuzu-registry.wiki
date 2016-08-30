@@ -32,3 +32,6 @@ feature_tags
     feature_id integer optional REFERENCES feature (id)
     tags_id integer optional REFERENCES tag (id)
 ```
+Every table among feature, file and tag corresponds to a class with the same name in the application.
+The other three tables store relations between mentioned entities.
+So far feature-feature, feature-file and feature-tag are all many-to-many relations.
