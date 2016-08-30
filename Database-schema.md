@@ -1,4 +1,3 @@
-# Tables
 There are the following tables in the DB:
 
 ```
@@ -11,18 +10,18 @@ feature
     approved boolean
 
 feature_dependency
-    feature_id integer
-    dependency_feature_id integer
+    feature_id integer REFERENCES feature (id)
+    dependency_feature_id integer REFERENCES feature (id)
 
 feature_files
     id integer
-    feature_id integer optional
-    files_id integer optional
+    feature_id integer optional REFERENCES feature (id)
+    files_id integer optional REFERENCES file (id)
 
 feature_tags
     id integer
-    feature_id integer optional
-    tags_id integer optional
+    feature_id integer optional REFERENCES feature (id)
+    tags_id integer optional REFERENCES tag (id)
 
 file
     id integer
