@@ -35,3 +35,4 @@ feature_tags
 Every table among feature, file and tag corresponds to a class with the same name in the application.
 The other three tables store relations between mentioned entities.
 So far feature-feature, feature-file and feature-tag are all many-to-many relations.
+In [this pull request](https://github.com/zalando/pazuzu-registry/pull/107) an attempt was made to change feature-file relation to one-to-many.
