@@ -1,4 +1,4 @@
-Tables
+# Tables
 There are the following tables in the DB:
 
 ```
